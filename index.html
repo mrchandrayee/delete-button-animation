@@ -15,75 +15,58 @@
 </button>
 </section>
 <p class="hint" id="hint" role="status" aria-live="polite" aria-atomic="true">Click <b>Delete</b> or <b>Clear</b> to replay the animation.</p>
-<div class="source-label">_code_and_chill_</div>
-<section class="code-panels">
-<article class="code-panel html"><h3><i></i> index.html</h3><pre><code>&lt;!-- the word is drawn TWICE and
-animated ONCE: the label you
-can read, and a twin inside
-the bin painted in the
-BUTTON'S OWN FACE, so a
-letter that has gone in is a
-HOLE in the wall --&gt;
-&lt;button class="maw__btn"&gt;
-  &lt;span class="maw__seat"&gt;&lt;/span&gt;
-  &lt;span class="maw__label"&gt;
-    Delete
-  &lt;/span&gt;
-  &lt;span class="maw__can"&gt;
-    &lt;span class="maw__body"&gt;
+<div class="source-label">ANIMATION SOURCE</div>
+<section class="code-panels" aria-label="Actual animation source code">
+<article class="code-panel html"><h3><i></i> HTML · button</h3><pre><code>&lt;button class="maw__btn"
+  id="deleteBtn" type="button"&gt;
+  &lt;span class="maw__seat"&gt;
+    &lt;span class="maw__label"&gt;Delete&lt;/span&gt;
+    &lt;span class="maw__can"&gt;
+      &lt;span class="maw__body"&gt;&lt;/span&gt;
       &lt;span class="maw__twin"&gt;&lt;/span&gt;
-      &lt;i class="maw__slot"&gt;&lt;/i&gt;
-      &lt;i class="maw__slot"&gt;&lt;/i&gt;
+      &lt;span class="maw__lid"&gt;&lt;/span&gt;
     &lt;/span&gt;
-    &lt;span class="maw__lid"&gt;&lt;/span&gt;
   &lt;/span&gt;
 &lt;/button&gt;</code></pre></article>
-<article class="code-panel css"><h3><i></i> app.css</h3><pre><code>/* THE MOUTH NEVER MOVES. The scale
-origin is the body's own TOP EDGE,
-dead centre, so the rim stays
-pinned while the bin grows DOWN
-past the bottom of the button,
-and the word has somewhere to fall */
-.maw__can {
-  transform-origin: var(--pivot-x)
-                   var(--pivot-y);
-  transform: translateX(var(--shift))
-             scale(var(--z));
+<article class="code-panel css"><h3><i></i> CSS · animation</h3><pre><code>.maw__btn.is-deleting .maw__lid {
+  transform: rotate(-38deg)
+    translateY(-1px);
 }
 
-/* the twin is SOLVED from the label,
-   never tweened beside it */
-.maw__twin {
-  --gy: calc(var(--anchor-y)
-    + var(--my) - var(--can-y)
-    - var(--pivot-y));
-  transform: scale(calc(1/var(--z)))
-    translate(var(--gx), var(--gy))
-    rotate(var(--wrot));
+.maw__btn.is-deleting .maw__label {
+  animation: labelDrop .52s
+    cubic-bezier(.45,0,.8,.3) forwards;
+}
+
+@keyframes labelDrop {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(13px) scale(.55);
+  }
 }</code></pre></article>
-<article class="code-panel js"><h3><i></i> app.js</h3><pre><code>// the bin's width comes from the
-// ICON and never changes; the
-// word's comes from the TEXT, so
-// one fixed scale fits exactly
-// ONE label: "Remove" was 104% of
-// the bin and hung out of it.
-const bin = num('--body-w')
-  * num('--z-open');
-const room =
-  bin * num('--word-fill');
+<article class="code-panel js"><h3><i></i> JavaScript · replay</h3><pre><code>function replay(button, label) {
+  button.classList.remove(
+    'is-deleting', 'is-done'
+  );
 
-// what must fit is its ROTATED
-// extent, not its width
-const ext = lw * Math.cos(tip)
-  + lh * Math.sin(tip);
-const sc = Math.min(
-  num('--word-sc-max'), room / ext
-);
+  // Restart animation on every click.
+  void button.offsetWidth;
+  button.classList.add('is-deleting');
 
-// and it rests DEAD CENTRE of the
-// bin, so it cannot leave sideways
-set('--word-x',
-  w / 2 - bboxL - ext * sc / 2);</code></pre></article>
+  window.setTimeout(() => {
+    button.classList.remove('is-deleting');
+    button.classList.add('is-done');
+  }, 560);
+}
+
+document.querySelector('#deleteBtn')
+  .addEventListener('click', () =>
+    replay(deleteButton, 'Delete')
+  );</code></pre></article>
 </section>
 <footer>CSS motion study <span>·</span> Delete / Clear interaction</footer>
 </main><script src="app.js" defer></script></body></html>
