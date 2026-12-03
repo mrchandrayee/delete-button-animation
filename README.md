@@ -1,6 +1,6 @@
 # Delete Button Animation
 
-A lightweight, dependency-free micro-interaction demo built with semantic HTML, CSS animations and vanilla JavaScript.
+A dependency-free HTML, CSS and JavaScript demo featuring animated **Delete** and **Clear** buttons.
 
 ## Live demo
 
@@ -8,40 +8,32 @@ https://mrchandrayee.github.io/delete-button-animation/
 
 ## Run locally
 
-Open `index.html` directly in a modern browser, or start a local server:
+Open `index.html` in a modern browser, or run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
-
-No package installation or build step is needed.
+Visit http://localhost:8000. No package installation or build step is required.
 
 ## Features
 
-- Two distinct button themes: purple **Delete** and warm neutral **Clear**.
-- Animated trash-can lid and dropping label.
-- Replay support, including rapid consecutive clicks without stale timers overriding the current animation.
-- Accessible button labels, visible keyboard focus and a polite live status message.
-- Responsive source-code panels for desktop and mobile.
-- Reduced-motion support via `prefers-reduced-motion`.
+- Original purple Delete and cream Clear button design.
+- Animated trash-can lid, bin details and dropping label.
+- Replay on every click, including rapid consecutive clicks.
+- Keyboard-accessible native buttons and visible focus styles.
+- Screen-reader announcements for animation status.
+- Responsive layout and reduced-motion support.
 
-## Project files
+## Files
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Semantic demo markup and source highlights |
-| `style.css` | Layout, themes, icon and animation styles |
-| `app.js` | Replay logic and timer lifecycle |
+- `index.html` — demo markup and source panels.
+- `style.css` — original visual design and animation.
+- `app.js` — animation replay and timeout management.
 
-## Interaction note
+## Note
 
-This is a visual animation demo only. It does not delete files, records, messages or other real data.
-
-## Tech
-
-HTML5 · CSS3 · Vanilla JavaScript
+This is a visual interaction demo. It does not delete actual files, records or messages.
 
 ## License
 
