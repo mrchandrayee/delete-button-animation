@@ -121,13 +121,17 @@ h1 span { color: #a18aff; }
 
 .maw__btn.is-deleting .maw__can { --z: 1.12; }
 .maw__btn.is-deleting .maw__lid { transform: rotate(-38deg) translateY(-1px); }
+.maw__btn.is-deleting .maw__twin { transform: translateY(1px) rotate(0deg); }
 .maw__btn.is-deleting .maw__label { animation: labelDrop .52s cubic-bezier(.45,0,.8,.3) forwards; }
 .maw__btn.is-deleting .maw__seat { animation: seatPulse .5s ease; }
-.maw__btn.is-done { background: #24165f; }
+.maw__btn.is-done { background: #22145d; }
 .maw__btn.is-done .maw__label { opacity: 0; }
-.maw__btn.is-done .maw__can { transform: translate(-50%, -50%) scale(.88); }
-.clear { --btn-bg: #f1eee5; --btn-color: #171722; }
+.maw__btn.is-done .maw__can { transform: translate(-50%, -50%) scale(.85); }
+.clear { --btn-bg: #f1eee5; --btn-color: #171722; width: 102px; }
+.clear .maw__can { width: 13px; height: 14px; }
 .clear.is-deleting { background: #e5dfd1; }
+.clear.is-deleting .maw__lid { transform: rotate(-38deg) translateY(-1px); }
+.clear.is-deleting .maw__label { animation: labelDrop .52s cubic-bezier(.45,0,.8,.3) forwards; }
 .clear.is-done { background: #d9d2c3; }
 .hint { min-height: 16px; margin: 0; color: #85899d; text-align: center; font-size: 10px; }
 .hint strong { color: #b8a7ff; font-weight: 600; }
