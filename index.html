@@ -1,18 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090f"><meta name="description" content="A playful delete and clear button animation demo built with HTML, CSS and JavaScript."><title>Delete Button Animation</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="page">
-<header><h1>Delete Button<br><span>Animation</span></h1></header>
-<section class="demo" aria-label="Delete button animation demo">
-<button class="maw__btn" id="deleteBtn" type="button" aria-label="Play Delete button animation">
-  <span class="maw__seat"><span class="maw__can" aria-hidden="true"><span class="maw__body"></span><span class="maw__twin"></span><span class="maw__lid"></span><i class="maw__slot"></i><i class="maw__slot"></i></span><span class="maw__label">Delete</span>
-  </span>
-</button>
-<button class="maw__btn clear" id="clearBtn" type="button" aria-label="Play Clear button animation">
-  <span class="maw__seat"><span class="maw__can" aria-hidden="true"><span class="maw__body"></span><span class="maw__twin"></span><span class="maw__lid"></span><i class="maw__slot"></i><i class="maw__slot"></i></span><span class="maw__label">Clear</span>
-  </span>
-</button>
-</section>
-<p class="hint" id="hint" role="status" aria-live="polite" aria-atomic="true">Click <b>Delete</b> or <b>Clear</b> to replay the animation.</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090f">
+  <meta name="description" content="A clean, replayable delete and clear button animation demo.">
+  <title>Delete Button Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261204-2">
+  <script src="app.js?v=20261204-2" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Delete Button<br><span>Animation</span></h1>
+    </header>
 
-<footer>CSS motion study <span>·</span> Delete / Clear interaction</footer>
-</main><script src="app.js" defer></script></body></html>
+    <section class="demo" aria-label="Button animation demo">
+      <button class="maw__btn" id="deleteBtn" type="button" aria-label="Play Delete animation">
+        <span class="maw__seat">
+          <span class="maw__can" aria-hidden="true">
+            <span class="maw__body"></span>
+            <span class="maw__twin"></span>
+            <span class="maw__lid"></span>
+            <i class="maw__slot"></i>
+            <i class="maw__slot"></i>
+          </span>
+          <span class="maw__label">Delete</span>
+        </span>
+      </button>
+
+      <button class="maw__btn clear" id="clearBtn" type="button" aria-label="Play Clear animation">
+        <span class="maw__seat">
+          <span class="maw__can" aria-hidden="true">
+            <span class="maw__body"></span>
+            <span class="maw__twin"></span>
+            <span class="maw__lid"></span>
+            <i class="maw__slot"></i>
+            <i class="maw__slot"></i>
+          </span>
+          <span class="maw__label">Clear</span>
+        </span>
+      </button>
+    </section>
+
+    <p class="hint" id="hint" role="status" aria-live="polite" aria-atomic="true">
+      Click <strong>Delete</strong> or <strong>Clear</strong> to play the animation
+    </p>
+
+    <footer>CSS motion study <span>·</span> Delete / Clear interaction</footer>
+  </main>
+</body>
+</html>
