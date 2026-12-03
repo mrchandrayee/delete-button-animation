@@ -68,8 +68,11 @@
   }, 560);
 }
 
-deleteBtn.addEventListener(
-  'click', () => replay(deleteBtn)
+const deleteButton =
+  document.querySelector('#deleteBtn');
+
+deleteButton.addEventListener(
+  'click', () => replay(deleteButton, 'Delete')
 );</code></pre></article>
 </section>
 <footer>CSS motion study <span>·</span> Delete / Clear interaction</footer>
