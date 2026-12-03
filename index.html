@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delete Button Animation</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090f"><meta name="description" content="A playful delete and clear button animation demo built with HTML, CSS and JavaScript."><title>Delete Button Animation</title><link rel="stylesheet" href="style.css"></head>
 <body><main class="page">
 <header><h1>Delete Button<br><span>Animation</span></h1></header>
 <section class="demo" aria-label="Delete button animation demo">
-<button class="maw__btn" id="deleteBtn" type="button">
+<button class="maw__btn" id="deleteBtn" type="button" aria-label="Play Delete button animation">
   <span class="maw__seat"><span class="maw__label">Delete</span>
     <span class="maw__can" aria-hidden="true"><span class="maw__body"></span><span class="maw__twin"></span><span class="maw__lid"></span><i class="maw__slot"></i><i class="maw__slot"></i></span>
   </span>
 </button>
-<button class="maw__btn clear" id="clearBtn" type="button">
+<button class="maw__btn clear" id="clearBtn" type="button" aria-label="Play Clear button animation">
   <span class="maw__seat"><span class="maw__label">Clear</span>
     <span class="maw__can" aria-hidden="true"><span class="maw__body"></span><span class="maw__twin"></span><span class="maw__lid"></span><i class="maw__slot"></i><i class="maw__slot"></i></span>
   </span>
 </button>
 </section>
-<p class="hint" id="hint">Click <b>Delete</b> or <b>Clear</b> to replay the animation.</p>
+<p class="hint" id="hint" role="status" aria-live="polite" aria-atomic="true">Click <b>Delete</b> or <b>Clear</b> to replay the animation.</p>
 <div class="source-label">_code_and_chill_</div>
 <section class="code-panels">
 <article class="code-panel html"><h3><i></i> index.html</h3><pre><code>&lt;!-- the word is drawn TWICE and
@@ -86,4 +86,4 @@ set('--word-x',
   w / 2 - bboxL - ext * sc / 2);</code></pre></article>
 </section>
 <footer>CSS motion study <span>·</span> Delete / Clear interaction</footer>
-</main><script src="app.js"></script></body></html>
+</main><script src="app.js" defer></script></body></html>

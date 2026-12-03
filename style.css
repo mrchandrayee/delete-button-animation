@@ -34,3 +34,11 @@ footer{margin-top:auto;padding-top:24px;font-size:7px;color:#55596d;letter-spaci
 @media(min-width:850px){.page{padding-top:40px}.code-panel pre{font-size:7px}.demo{width:530px}}
 @media(max-width:520px){.page{padding:24px 10px 15px}header{margin-bottom:38px}.demo{gap:12px;padding:17px 8px}.code-panels{gap:4px}.code-panel h3{padding:0 5px;font-size:7px}.code-panel pre{padding:7px 5px;font-size:5px}.code-panel{min-height:260px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Small-screen polish: retain the original composition without horizontal overflow. */
+@media (max-width: 360px) {
+  .page { padding-left: 8px; padding-right: 8px; }
+  .code-panels { gap: 4px; }
+  .code-panel h3 { padding-left: 5px; padding-right: 5px; }
+  .code-panel pre { padding-left: 5px; padding-right: 5px; }
+}
