@@ -140,3 +140,7 @@ footer { padding-top: 40px; font-size: 11px; }
   .demo { gap: 10px; }
   .maw__btn, .maw__btn.clear { width: 138px; }
 }
+
+.clear.is-done { background: linear-gradient(135deg, #e8e4d9, #dcd7ca); }
+.clear.is-deleting { background: linear-gradient(135deg, #eee9dc, #ded8c9); }
+.clear:hover { filter: brightness(1.04); }
